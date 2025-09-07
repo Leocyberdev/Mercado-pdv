@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}Editar{% else %}Novo{% endif %} Produto - Sistema PDV{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>
+                    <i class="fas fa-{% if product %}edit{% else %}plus{% endif %} me-2"></i>
+                    {% if product %}Editar Produto{% else %}Novo Produto{% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="internal_code" class="form-label">Código Interno *</label>
+                                <input type="text" class="form-control" id="internal_code" name="internal_code" 
+                                       value="{{ product.internal_code if product }}" required>
+                                <div class="form-text">Código único para identificar o produto</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="category_id" class="form-label">Categoria *</label>
+                                <select class="form-select" id="category_id" name="category_id" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    {% for category in categories %}
+                                    <option value="{{ category.id }}" 
+                                            {% if product and product.category_id == category.id %}selected{% endif %}>
+                                        {{ category.name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nome do Produto *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ product.name if product }}" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Preço de Venda *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input type="number" class="form-control" id="price" name="price" 
+                                           step="0.01" min="0" value="{{ product.price if product }}" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="stock_quantity" class="form-label">Quantidade em Estoque *</label>
+                                <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" 
+                                       min="0" value="{{ product.stock_quantity if product else 0 }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="min_stock" class="form-label">Estoque Mínimo</label>
+                                <input type="number" class="form-control" id="min_stock" name="min_stock" 
+                                       min="0" value="{{ product.min_stock if product else 5 }}">
+                                <div class="form-text">Alerta quando estoque atingir este valor</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>
+                            {% if product %}Atualizar{% else %}Cadastrar{% endif %}
+                        </button>
+                        <a href="{{ url_for('main.products') }}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
